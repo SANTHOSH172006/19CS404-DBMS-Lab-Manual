@@ -1,4 +1,4 @@
-\4# ER Diagram Workshop – Submission Template
+# ER Diagram Workshop – Submission Template
 
 ## Objective
 To understand and apply ER modeling concepts by creating ER diagrams for real-world applications.
@@ -22,43 +22,33 @@ FlexiFit Gym wants a database to manage its members, trainers, and fitness progr
 - Payments tracked for memberships and sessions.
 
 ### ER Diagram:
-<img width="972" height="613" alt="Screenshot 2026-09-11 205800" src="https://github.com/user-attachments/assets/1eb928bb-31bc-4d7b-8e04-304a8ca87e18" />
+<img width="1051" height="986" alt="image" src="https://github.com/user-attachments/assets/a7a907d1-ccc6-447b-9985-b521d14d6cf7" />
+
 
 ### Entities and Attributes
 
-| Entity | Attributes (PK, FK) | Notes |
-|--------|--------------------|-------|
-|Member|	Member_ID (PK), Name, Membership_Type, Start_Date, Phone, Email|	Stores member registration details.|
-|Program|	Program_ID (PK), Program_Name, Category, Duration, Schedule	|Stores fitness program details such as Yoga, Zumba, etc.|
-|Trainer|	Trainer_ID (PK), Trainer_Name, Specialization, Phone, Email	|Stores trainer details and specialization.|
-|Session|	Session_ID (PK), Session_Date, Session_Time|	Stores personal training session information.|
-|Attendance	|Attendance_ID (PK), Status, Remarks|	Records attendance for each training session.|
-|Payment|	Payment_ID (PK), Amount, Payment_Date|	Stores payment details made by members.|
+
+| Entity | Attributes (PK, FK)                | Notes   |
+|--------|--------------------                |----------|
+| User   |user_id (PK), name,mobile_no, address |Identifies the user.|  
+| Permission| per_id (PK), per_module, per_name|Defines permissions granted to the user.|       
+|Trainer| trainer_id (PK), name, mobile, email|Represents trainers managing the members.|      
+| Member|mem_id (PK), mem_type, mem_name, mem_mobile, mem_email| Represents gym members.|       
+| Fitness|fit_id (PK), fit_type, fit_desc|Defines the fitness programs.|  
 
 ### Relationships and Constraints
 
 | Relationship | Cardinality | Participation | Notes |
 |--------------|------------|---------------|-------|
-|Member — Joins — Program	|M:N|	Partial	|A member can join multiple programs, and a program can have multiple members.|
-|Program — Assigned_to — Trainer|	M:N |Partial|	A program can have multiple trainers, and a trainer can be assigned to multiple programs.|
-|Member — Books — Session	|1:M|	Partial|	A member can book multiple sessions, while each session is booked by one member.|
-|Trainer — Conducts — Session|	1:M	|Partial|	A trainer can conduct multiple sessions, while each session is conducted by one trainer.|
-|Session — Has — Attendance	|1:1|	Total (Session)	|Each session has an attendance record.|
-|Member — Makes — Payment|	1:M	|Partial|	A member can make multiple payments, and each payment belongs to one member.|
+|User - Permission|1:N|Mandatory (A user must have at least one permission) | A user can have multiple permissions.|     
+| User - Trainer| N:M|Optional (User may or may not be a trainer)| A user can manage many trainers and vice versa.|
+| Trainer - Fitness|1:N|Mandatory (A trainer must be associated with at least one fitness type)|Trainers manage fitness types.|
+|Member - Fitness|N:M|Optional (Members may or may not be associated with a fitness type)|A member can be associated with multiple fitness types.|
 
 ### Assumptions
--Each member, program, trainer, session, attendance record, and payment has a unique ID.
-
--A member can join multiple fitness programs, and a program can have multiple members.
-
--A program can have multiple trainers, and a trainer can be assigned to multiple programs.
-
--Each personal training session is associated with one member and one trainer.
-
--Attendance is recorded for each session.
-
--Payments are made only by registered members.
-
+- Role-Based Access: Users have different roles (e.g., admin, trainer, member), with permissions assigned based on their role.
+- Trainer-Managed Programs: Trainers manage fitness programs, and members can join multiple fitness types, each guided by a trainer.
+- Flexible Member Participation: Members can participate in multiple fitness programs, with flexibility in the types and number of programs they join.
 ---
 
 # Scenario B: City Library Event & Book Lending System
@@ -75,44 +65,32 @@ The Central Library wants to manage book lending and cultural events.
 - Overdue fines apply for late returns.
 
 ### ER Diagram:
-<img width="993" height="592" alt="Screenshot 2026-09-11 205819" src="https://github.com/user-attachments/assets/d38d84f7-8153-480b-9b3c-94814be9d19d" />
+<img width="1758" height="895" alt="Dark Mode Library ER Diagram" src="https://github.com/user-attachments/assets/e41b072a-e93d-4a82-af2c-f442a64e7545" />
 
 
 ### Entities and Attributes
 
+
 | Entity | Attributes (PK, FK) | Notes |
 |--------|--------------------|-------|
-|Reports|	User_ID (FK), Reg_No, Book_No, Issue_Return	|Stores book issue and return report details.|
-|Staff	|Staff_ID (PK), Name|	Stores staff information.|
-|Authentication| System	Login_ID (PK), Password	|Stores login and authentication details.|
-|Readers|	User_ID (PK), FirstName, LastName, Name, Email, Phone_No, Address	|Stores reader/member details.|
-|Books	|Book_No (PK), ISBN, Title, Author_No, Category, Edition	|Stores book information.|
-|Publisher|	Publisher_ID (PK), Name, Year_Of_Publication|	Stores publisher details.|
+|Member|member_id (PK), name|Represents library members.|
+|Book|book_id (PK), title|Represents books available for loan.|
+|Loan|loan_id (PK), date, return_date, member_id (FK), book_id (FK)|Represents the loan transactions between members and books.|
+|Event|event_id (PK), name, date|Represents events that members can register for.|
+|Speaker|speaker_id (PK), name|Represents speakers for events.|
 
 ### Relationships and Constraints
-
 | Relationship | Cardinality | Participation | Notes |
 |--------------|------------|---------------|-------|
-|Reports| — Manages — Staff|	N:1	|Partial|	Multiple reports can be managed by one staff member.|
-|Staff| — Login — Authentication System|	N:1|	Partial|	Multiple staff members can use the authentication system.|
-|Staff |— Keeps Track Of — Readers|	M:N|	Partial|	Staff can keep track of multiple readers, and readers can be managed by multiple staff members.|
-|Staff |— Maintain — Books	|1:N|	Partial|	One staff member can maintain multiple books.|
-|Publisher| — Published By — Books|	1:N	|Partial|	One publisher can publish multiple books, while each book is associated with a publisher.|
-|Readers |— Reserve/Return Date — Books|	1:N|	Partial|	A reader can reserve/return multiple books. The relationship stores ReserveDate, Due_Date, and Return_Date.|
+|Member - Loan|1:N|Mandatory (A member must have at least one loan)|A member can loan multiple books, but a loan belongs to one member.|
+|Book - Loan|1:N|Mandatory (A book must be loaned to at least one member)|A book can be loaned to multiple members over time, but a loan record is for one book.|
+|Member - Event|M:N|Optional (A member may or may not register for an event)|Members can register for many events, and each event can have many members.|
+|Speaker - Event|M:N|Optional (An event may or may not have a speaker)|An event can have multiple speakers, and a speaker can be assigned to multiple events.|
+
 ### Assumptions
--Each Staff member has a unique Staff_ID.
-
--Each Reader has a unique User_ID.
-
--Each Book has a unique Book_No.
-
--Each Publisher has a unique Publisher_ID.
-
--A staff member can manage multiple reports.
-
--Staff members can maintain multiple books and keep track of readers.
-
--A publisher can publish multiple books, while each book belongs to one publisher.
+- Member-Book Loan System: A Member can borrow multiple Books with a Loan representing each borrowing transaction, which includes the loan and return dates.
+- Event Participation: Members can register for multiple Events, and each Event can have multiple Members attending, with optional speakers.
+- Speaker-Event Association: Events may feature one or more Speakers, and a Speaker can be involved in multiple Events.
 
 ---
 
@@ -130,43 +108,38 @@ A popular restaurant wants to manage reservations, orders, and billing.
 - Waiters assigned to serve reservations.
 
 ### ER Diagram:
-<img width="1007" height="608" alt="Screenshot 2026-09-11 205652" src="https://github.com/user-attachments/assets/a961dc4a-32fe-4b9d-93b3-2d1eb8113f49" />
+<img width="1536" height="1024" alt="Dark Mode Reservation ER Diagram" src="https://github.com/user-attachments/assets/9a249d3a-46ed-4c42-87ec-34284dd055eb" />
 
 
 ### Entities and Attributes
 
-| Entity | Attributes (PK, FK) | Notes |
-|--------|--------------------|-------|
-|Customer	|C_ID (PK), Name, Email, Phone, Address|	Stores customer details.|
-|Reservation|	R_ID (PK), C_ID (FK), ID (FK), Date	|Stores reservation details made by customers.|
-|Restaurant|	ID (PK), Name, Location	|Stores restaurant information.|
-|Order| O_ID (PK), C_ID (FK), ID (FK), Amount, Date|	Stores customer order details.|
-|Menu Item|	M_ID (PK), R_ID (FK), Name, Price, Description|	Stores menu items offered by restaurants.|
-|Delivery	|D_ID (PK), O_ID (FK), Date, Status|	Stores delivery details for orders.|
+| Entity    | Attributes (PK, FK) | Notes |
+|-----------|----------------------|-------|
+| Customer  | CustomerID (PK), Name, Contact | Makes reservations |
+| Reservation | ReservationID (PK), Date, Time, Guests, CustomerID (FK), TableID (FK) | Booking info |
+| Table     | TableID (PK), Capacity, Location | Dining tables |
+| Order     | OrderID (PK), ReservationID (FK), Time | Linked to reservations |
+| Dish      | DishID (PK), Name, Category, Price | Ordered item |
+| OrderDetail | OrderID (FK), DishID (FK), Quantity | Resolves M:N |
+| Bill      | BillID (PK), ReservationID (FK), Amount, ServiceCharge | Final payment |
+| Waiter    | WaiterID (PK), Name | Assigned to reservations |
+
+
 ### Relationships and Constraints
 
 | Relationship | Cardinality | Participation | Notes |
-|--------------|------------|---------------|-------|
-|Customer — Have — Reservation|	1:M	|Partial|	A customer can make multiple reservations, while each reservation belongs to one customer.|
-|Restaurant — Have — Reservation|	1:M|	Partial|	A restaurant can have multiple reservations, while each reservation is for one restaurant.|
-|Customer — Place — Order	|1:M	|Partial	|A customer can place multiple orders, while each order belongs to one customer.|
-|Restaurant — Receive — Order|	1:M	|Partial|	A restaurant can receive multiple orders, while each order is received by one restaurant.|
-|Restaurant — Offers — Menu Item|	1:M	|Total (Menu Item)|A restaurant can offer multiple menu items, while each menu item belongs to one restaurant.|
+|--------------|-------------|---------------|-------|
+| Customer–Reservation | 1:N | Partial | A customer can have multiple reservations |
+| Reservation–Table | 1:1 | Total | One reservation per table |
+| Reservation–Order | 1:N | Total | Orders linked to reservation |
+| Order–Dish | M:N | Total | Resolved using OrderDetail |
+| Reservation–Bill | 1:1 | Total | One bill per reservation |
+| Reservation–Waiter | 1:1 | Partial | Assigned waiter |
 
 ### Assumptions
--A customer can make multiple reservations.
-
--A customer can place multiple orders.
-
--A restaurant can receive multiple orders and reservations.
-
--A restaurant can offer multiple menu items.
-
--Each menu item belongs to one restaurant.
-
--An order may have one associated delivery.
-
-
+- Each reservation *occupies one table* only.  
+- Bills always generated *per reservation*.  
+- Service charges fixed percentage (not modeled). 
 
 ---
 
